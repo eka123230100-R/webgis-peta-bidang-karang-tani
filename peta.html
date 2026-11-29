@@ -13,25 +13,29 @@
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <link href="https://googleapis.com" rel="stylesheet">
         <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
         html, body {
-            background-color: #ffffff;
+            background-color: #f8fafc;
             width: 100%;
             height: 100%;
             padding: 0;
             margin: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
+        /* Header Navigasi Atas */
         .navbar {
-            min-height: 64px;
+            min-height: 66px;
             background-color: #ffffff;
             border-bottom: 1px solid #e2e8f0;
-            padding: 8px 24px;
+            padding: 10px 28px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-sizing: border-box;
             z-index: 1000;
             gap: 16px;
         }
@@ -59,7 +63,8 @@
         .nav-brand p {
             margin: 2px 0 0 0;
             font-size: 12px;
-            color: #64748b;
+            font-weight: 500;
+            color: #0e7490;
         }
         .nav-menu {
             display: flex;
@@ -82,29 +87,212 @@
             background-color: #164e63;
             color: #ffffff;
         }
+
+        /* Layout Utama: Sidebar Kiri + Kanvas Peta Kanan */
+        .workspace {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            height: calc(100vh - 66px);
+            overflow: hidden;
+        }
+
+        /* Sidebar Kontrol Data */
+        .sidebar {
+            width: 310px;
+            background-color: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 22px 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            flex-shrink: 0;
+        }
+        .sidebar-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #d97706;
+            margin-bottom: 4px;
+        }
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+        .panel-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background-color: #ffffff;
+        }
+        .panel-box h3 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 12px 0;
+        }
+        .mini-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .mini-stat-item {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .mini-stat-item span {
+            display: block;
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .mini-stat-item strong {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .control-label {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+        .layer-select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+            background-color: #ffffff;
+            cursor: pointer;
+            margin-bottom: 14px;
+        }
+        .legend-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #334155;
+        }
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .legend-line {
+            width: 14px;
+            height: 3px;
+            flex-shrink: 0;
+        }
+        .layer-toggles {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        /* Kolom Kanan (Header Viewer + Peta) */
+        .map-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 22px;
+            overflow: hidden;
+        }
+        .viewer-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .viewer-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #d97706;
+            margin-bottom: 2px;
+        }
+        .viewer-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+        .viewer-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .action-chip {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .action-chip:hover {
+            background-color: #f1f5f9;
+        }
+        .map-frame {
+            flex: 1;
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            background-color: #e2e8f0;
+        }
         #map {
             width: 100%;
-            flex: 1;
-            position: relative;
+            height: 100%;
         }
+
+        /* Styling Kontrol OpenLayers */
         .ol-control > * {
-            background-color: #f8f8f8!important;
-            color: #444444!important;
-            border-radius: 0px;
+            background-color: #ffffff!important;
+            color: #0f172a!important;
+            border-radius: 6px!important;
         }
-        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
-            color: #444444!important;
-        }
-        .search-layer-input-search {
-            background-color: #f8f8f8!important;
-        }
-        .ol-control > *:focus, .ol-control >*:hover {
-            background-color: rgba(248, 248, 248, 0.7)!important;
-        } 
         .ol-control {
-            background-color: rgba(255,255,255,.4) !important;
+            background-color: rgba(255,255,255,.5) !important;
             padding: 2px !important;
-        } 
+        }
+
+        @media (max-width: 850px) {
+            .workspace { flex-direction: column; overflow-y: auto; height: auto; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e2e8f0; }
+            .map-frame { height: 500px; }
+        }
         </style>
         <title>Peta Interaktif - Bidang Tanah Desa Karang Tani</title>
     </head>
@@ -120,7 +308,7 @@
                 </div>
                 <div class="nav-brand">
                     <h1>WebGIS Pertanahan Desa Karang Tani</h1>
-                    <p>Pemetaan Bidang Tanah, Tipe Hak, NIB, dan Batas Dusun</p>
+                    <p>Kerja Praktik — Kantor Pertanahan Kabupaten Lampung Selatan</p>
                 </div>
             </div>
             <nav class="nav-menu">
@@ -129,23 +317,18 @@
             </nav>
         </header>
 
-        <div id="map">
-            <div id="popup" class="ol-popup">
-                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-                <div id="popup-content"></div>
-            </div>
-        </div>
+        <div class="workspace">
+            <!-- Panel Kiri: Kontrol Data -->
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-tag">PETA INTERAKTIF</div>
+                    <h2 class="sidebar-title">Kontrol Data</h2>
+                </div>
 
-        <script src="resources/qgis2web_expressions.js"></script>
-        <script src="./resources/functions.js"></script>
-        <script src="./resources/ol.js"></script>
-        <script src="./resources/ol-layerswitcher.js"></script>
-        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
-        <script src="resources/olms.js"></script>
-        <script src="layers/Jalan_2.js"></script><script src="layers/BG_3.js"></script><script src="layers/BidangTanahLuas_4.js"></script><script src="layers/BidangTanahNIB_5.js"></script><script src="layers/BidangTanahTipeHak_6.js"></script><script src="layers/BatasDusun_7.js"></script>
-        <script src="styles/Jalan_2_style.js"></script><script src="styles/BG_3_style.js"></script><script src="styles/BidangTanahLuas_4_style.js"></script><script src="styles/BidangTanahNIB_5_style.js"></script><script src="styles/BidangTanahTipeHak_6_style.js"></script><script src="styles/BatasDusun_7_style.js"></script>
-        <script src="./layers/layers.js" type="text/javascript"></script> 
-        <script src="./resources/Autolinker.min.js"></script>
-        <script src="./resources/qgis2web.js"></script>        
-    </body>
-</html>
+                <div class="panel-box">
+                    <h3>Ringkasan tampilan</h3>
+                    <div class="mini-stats">
+                        <div class="mini-stat-item">
+                            <span>Bidang Tanah</span>
+                            <strong>50 Persil</strong>
+                        </div>
