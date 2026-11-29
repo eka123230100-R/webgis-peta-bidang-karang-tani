@@ -16,34 +16,32 @@
             background-color: #f8fafc;
             color: #0f172a;
         }
-        /* Navbar */
         .navbar {
             background-color: #ffffff;
             border-bottom: 1px solid #e2e8f0;
-            padding: 14px 40px;
+            padding: 12px 40px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: sticky;
             top: 0;
             z-index: 100;
+            gap: 16px;
         }
         .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
-        .brand-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #164e63, #0e7490);
-            color: white;
+        .logo-group {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 16px;
+            gap: 8px;
+        }
+        .logo-group img {
+            height: 38px;
+            width: auto;
+            object-fit: contain;
         }
         .brand-text h1 {
             font-size: 16px;
@@ -58,6 +56,7 @@
         .nav-links {
             display: flex;
             gap: 10px;
+            flex-shrink: 0;
         }
         .nav-links a {
             text-decoration: none;
@@ -75,15 +74,11 @@
             background-color: #164e63;
             color: #ffffff;
         }
-
-        /* Container Utama */
         .container {
             max-width: 1200px;
             margin: 28px auto;
             padding: 0 24px;
         }
-
-        /* Hero Banner */
         .hero {
             background: linear-gradient(110deg, #134e6f 0%, #1d5b79 55%, #2b6e8a 100%);
             border-radius: 20px;
@@ -133,8 +128,6 @@
             background-color: #f0f9ff;
             transform: translateY(-2px);
         }
-
-        /* Kartu Basis Data di dalam Hero */
         .hero-card {
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.25);
@@ -159,8 +152,6 @@
             font-size: 13px;
             color: #e0f2fe;
         }
-
-        /* Section Ringkasan Data */
         .section-header {
             margin-top: 40px;
             margin-bottom: 20px;
@@ -178,8 +169,6 @@
             font-weight: 800;
             color: #0f172a;
         }
-
-        /* Grid 4 Kartu Statistik */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -209,11 +198,11 @@
             font-size: 12px;
             color: #94a3b8;
         }
-
         @media (max-width: 900px) {
             .hero { flex-direction: column; align-items: flex-start; padding: 32px; }
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .navbar { padding: 14px 20px; }
+            .navbar { padding: 12px 20px; flex-wrap: wrap; }
+            .logo-group img { height: 30px; }
         }
     </style>
 </head>
@@ -221,7 +210,13 @@
 
     <header class="navbar">
         <div class="brand-wrap">
-            <div class="brand-icon">KT</div>
+            <div class="logo-group">
+                <img src="itera.png" alt="Logo ITERA">
+                <img src="ftik.png" alt="Logo FTIK">
+                <img src="gt.png" alt="Logo Teknik Geomatika">
+                <img src="lppm.png" alt="Logo LPPM">
+                <img src="bpn.png" alt="Logo BPN">
+            </div>
             <div class="brand-text">
                 <h1>WebGIS Pertanahan Desa Karang Tani</h1>
                 <p>Pemetaan Bidang Tanah, Tipe Hak, NIB, dan Batas Dusun</p>
@@ -238,12 +233,12 @@
             <div class="hero-left">
                 <div class="hero-tag">CADASTRAL & LAND PARCEL GIS</div>
                 <h2>Pemetaan Bidang Tanah Daerah Karang Tani</h2>
-                <p>Dashboard interaktif untuk melihat distribusi bidang tanah, nomor identifikasi bidang (NIB), status tipe hak, luas persil, serta batas administratif dusun di Desa Karang Tani.</p>
+                <p>Dashboard interaktif untuk melihat informasi bidang tanah, nomor identifikasi bidang (NIB), status tipe hak, luas persil, serta batas administratif dusun di Desa Karang Tani.</p>
                 <a href="peta.html" class="btn-peta">Buka Peta &rarr;</a>
             </div>
             <div class="hero-card">
                 <span>Basis Data</span>
-                <div class="big-number">303</div>
+                <div class="big-number">50</div>
                 <small>bidang tanah terpetakan</small>
             </div>
         </section>
@@ -256,13 +251,13 @@
         <section class="stats-grid">
             <div class="stat-card">
                 <div class="label">Total Bidang Tanah</div>
-                <div class="value">303</div>
+                <div class="value">50 Bidang</div>
                 <div class="desc">Persil terdata di wilayah desa</div>
             </div>
             <div class="stat-card">
                 <div class="label">Layer Informasi</div>
-                <div class="value">6 Layer</div>
-                <div class="desc">Luas, NIB, Tipe Hak, BG, Jalan, Dusun</div>
+                <div class="value">5 Layer</div>
+                <div class="desc">Luas, NIB, Tipe Hak, Jalan, Batas Dusun</div>
             </div>
             <div class="stat-card">
                 <div class="label">Cakupan Wilayah</div>
