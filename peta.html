@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded",function(){
         var warna=m==="tipe_hak"?"#16a34a":(m==="luas"?"#0284c7":"#7c3aed");
         var label=m==="tipe_hak"?"Klasifikasi Tipe Hak":(m==="luas"?"Klasifikasi Luas":"Nomor Identifikasi Bidang (NIB)");
         h.textContent="Peta Bidang Tanah — "+label;
-        l.innerHTML='<div class="legend-item"><span class="dot" style="background:'+warna+'"></span> Bidang Tanah ('+label+')</div><div class="legend-item"><span class="line" style="background:#f59e0b"></span> Batas Administratif Dusun</div><div class="legend-item"><span class="line" style="background:#ef4444"></span> Jaringan Jalan</div>';
+        l.innerHTML='<div class="legend-item"><span class="dot" style="background:'+warna+'"></span> Bidang Tanah ('+label+')</div><div class="legend-item"><span class="line" style="background:#f59e0b"></span> Batas Administratif Dusun</div><div class="legend-item"><span class="line" style="background:#ffffff;border:1px solid #94a3b8;height:5px"></span> Jaringan Jalan</div>';
     }
     setMode("tipe_hak");
     document.getElementById("mode-vis").addEventListener("change",function(e){setMode(e.target.value)});
