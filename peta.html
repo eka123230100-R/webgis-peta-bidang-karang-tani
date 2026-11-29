@@ -27,7 +27,6 @@
             flex-direction: column;
             overflow: hidden;
         }
-        /* Header Navigasi Atas */
         .navbar {
             min-height: 66px;
             background-color: #ffffff;
@@ -87,8 +86,6 @@
             background-color: #164e63;
             color: #ffffff;
         }
-
-        /* Layout Utama: Sidebar Kiri + Kanvas Peta Kanan */
         .workspace {
             display: flex;
             flex: 1;
@@ -96,8 +93,6 @@
             height: calc(100vh - 66px);
             overflow: hidden;
         }
-
-        /* Sidebar Kontrol Data */
         .sidebar {
             width: 310px;
             background-color: #ffffff;
@@ -201,7 +196,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-top: 8px;
+            margin-top: 12px;
             padding-top: 12px;
             border-top: 1px solid #f1f5f9;
         }
@@ -214,8 +209,6 @@
             color: #334155;
             cursor: pointer;
         }
-
-        /* Kolom Kanan (Header Viewer + Peta) */
         .map-section {
             flex: 1;
             display: flex;
@@ -276,8 +269,6 @@
             width: 100%;
             height: 100%;
         }
-
-        /* Styling Kontrol OpenLayers */
         .ol-control > * {
             background-color: #ffffff!important;
             color: #0f172a!important;
@@ -287,14 +278,13 @@
             background-color: rgba(255,255,255,.5) !important;
             padding: 2px !important;
         }
-
         @media (max-width: 850px) {
             .workspace { flex-direction: column; overflow-y: auto; height: auto; }
             .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e2e8f0; }
             .map-frame { height: 500px; }
         }
         </style>
-        <title>Peta Interaktif - Bidang Tanah Desa Karang Tani</title>
+        <title>Peta Bidang Tanah Dusun Karang Tani</title>
     </head>
     <body>
         <header class="navbar">
@@ -318,7 +308,6 @@
         </header>
 
         <div class="workspace">
-            <!-- Panel Kiri: Kontrol Data -->
             <aside class="sidebar">
                 <div>
                     <div class="sidebar-tag">PETA INTERAKTIF</div>
@@ -332,3 +321,11 @@
                             <span>Bidang Tanah</span>
                             <strong>50 Persil</strong>
                         </div>
+                        <div class="mini-stat-item">
+                            <span>Lokasi</span>
+                            <strong>Dusun Karang Tani</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-box">
