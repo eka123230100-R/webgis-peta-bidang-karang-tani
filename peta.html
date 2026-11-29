@@ -1,331 +1,131 @@
 <!doctype html>
 <html lang="id">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
-        <meta name="mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-capable" content="yes">
-        <link rel="stylesheet" href="./resources/ol.css">
-        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
-        <link rel="stylesheet" href="./resources/qgis2web.css">
-        <link href="https://googleapis.com" rel="stylesheet">
-        <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        html, body {
-            background-color: #f8fafc;
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .navbar {
-            min-height: 66px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 10px 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 1000;
-            gap: 16px;
-        }
-        .brand-wrap {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        .logo-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .logo-group img {
-            height: 36px;
-            width: auto;
-            object-fit: contain;
-        }
-        .nav-brand h1 {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 700;
-            color: #0f172a;
-        }
-        .nav-brand p {
-            margin: 2px 0 0 0;
-            font-size: 12px;
-            font-weight: 500;
-            color: #0e7490;
-        }
-        .nav-menu {
-            display: flex;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-        .nav-btn {
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 8px 18px;
-            border-radius: 8px;
-            color: #475569;
-            transition: 0.2s;
-        }
-        .nav-btn:hover {
-            background-color: #f1f5f9;
-        }
-        .nav-btn.active {
-            background-color: #164e63;
-            color: #ffffff;
-        }
-        .workspace {
-            display: flex;
-            flex: 1;
-            width: 100%;
-            height: calc(100vh - 66px);
-            overflow: hidden;
-        }
-        .sidebar {
-            width: 310px;
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
-            padding: 22px 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            flex-shrink: 0;
-        }
-        .sidebar-tag {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: #d97706;
-            margin-bottom: 4px;
-        }
-        .sidebar-title {
-            font-size: 20px;
-            font-weight: 800;
-            color: #0f172a;
-            margin: 0;
-        }
-        .panel-box {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px 16px;
-            background-color: #ffffff;
-        }
-        .panel-box h3 {
-            font-size: 13px;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0 0 12px 0;
-        }
-        .mini-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        .mini-stat-item {
-            background-color: #f8fafc;
-            border-radius: 8px;
-            padding: 10px 12px;
-        }
-        .mini-stat-item span {
-            display: block;
-            font-size: 11px;
-            color: #64748b;
-            margin-bottom: 4px;
-        }
-        .mini-stat-item strong {
-            font-size: 15px;
-            font-weight: 800;
-            color: #0f172a;
-        }
-        .control-label {
-            display: block;
-            font-size: 12px;
-            color: #64748b;
-            margin-bottom: 6px;
-        }
-        .layer-select {
-            width: 100%;
-            padding: 9px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #0f172a;
-            background-color: #ffffff;
-            cursor: pointer;
-            margin-bottom: 14px;
-        }
-        .legend-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 12px;
-            color: #334155;
-        }
-        .legend-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        .legend-line {
-            width: 14px;
-            height: 3px;
-            flex-shrink: 0;
-        }
-        .layer-toggles {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid #f1f5f9;
-        }
-        .toggle-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 500;
-            color: #334155;
-            cursor: pointer;
-        }
-        .map-section {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding: 16px 22px;
-            overflow: hidden;
-        }
-        .viewer-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-        .viewer-tag {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: #d97706;
-            margin-bottom: 2px;
-        }
-        .viewer-title {
-            font-size: 18px;
-            font-weight: 800;
-            color: #0f172a;
-            margin: 0;
-        }
-        .viewer-actions {
-            display: flex;
-            gap: 8px;
-        }
-        .action-chip {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #0f172a;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .action-chip:hover {
-            background-color: #f1f5f9;
-        }
-        .map-frame {
-            flex: 1;
-            width: 100%;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid #e2e8f0;
-            position: relative;
-            background-color: #e2e8f0;
-        }
-        #map {
-            width: 100%;
-            height: 100%;
-        }
-        .ol-control > * {
-            background-color: #ffffff!important;
-            color: #0f172a!important;
-            border-radius: 6px!important;
-        }
-        .ol-control {
-            background-color: rgba(255,255,255,.5) !important;
-            padding: 2px !important;
-        }
-        @media (max-width: 850px) {
-            .workspace { flex-direction: column; overflow-y: auto; height: auto; }
-            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e2e8f0; }
-            .map-frame { height: 500px; }
-        }
-        </style>
-        <title>Peta Bidang Tanah Dusun Karang Tani</title>
-    </head>
-    <body>
-        <header class="navbar">
-            <div class="brand-wrap">
-                <div class="logo-group">
-                    <img src="itera.png" alt="Logo ITERA">
-                    <img src="ftik.png" alt="Logo FTIK">
-                    <img src="gtt.png" alt="Logo Teknik Geomatika">
-                    <img src="ppm.png" alt="Logo LPPM">
-                    <img src="bpn.png" alt="Logo BPN">
-                </div>
-                <div class="nav-brand">
-                    <h1>Peta Bidang Tanah Dusun Karang Tani</h1>
-                    <p>Kerja Praktik Teknik Geomatika ITERA | Kantor Pertanahan Kabupaten Lampung Selatan</p>
-                </div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+<title>Peta Bidang Tanah Dusun Karang Tani</title>
+<link rel="stylesheet" href="./resources/ol.css">
+<link rel="stylesheet" href="resources/fontawesome-all.min.css">
+<link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+<link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+<link rel="stylesheet" href="./resources/qgis2web.css">
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+html,body{background:#f8fafc;width:100%;height:100%;padding:0;margin:0;display:flex;flex-direction:column;overflow:hidden}
+.navbar{min-height:66px;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;z-index:1000;gap:16px}
+.brand-wrap,.logo-group,.nav-menu{display:flex;align-items:center;gap:10px}
+.logo-group img{height:36px;width:auto;object-fit:contain}
+.nav-brand h1{margin:0;font-size:16px;font-weight:700;color:#0f172a}
+.nav-brand p{margin:2px 0 0;font-size:12px;font-weight:500;color:#0e7490}
+.nav-btn{text-decoration:none;font-size:14px;font-weight:600;padding:8px 18px;border-radius:8px;color:#475569}
+.nav-btn.active{background:#164e63;color:#fff}
+.workspace{display:flex;flex:1;width:100%;height:calc(100vh - 66px);overflow:hidden}
+.sidebar{width:300px;background:#fff;border-right:1px solid #e2e8f0;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;flex-shrink:0}
+.tag{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#d97706;margin-bottom:3px}
+.sidebar-title{font-size:20px;font-weight:800;color:#0f172a;margin:0}
+.panel-box{border:1px solid #e2e8f0;border-radius:12px;padding:14px;background:#fff}
+.panel-box h3{font-size:13px;font-weight:700;color:#0f172a;margin:0 0 10px}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini-stat{background:#f8fafc;border-radius:8px;padding:10px}
+.mini-stat span{display:block;font-size:11px;color:#64748b;margin-bottom:3px}
+.mini-stat strong{font-size:15px;font-weight:800;color:#0f172a}
+.layer-select{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:600;margin:6px 0 12px}
+.legend-list,.layer-toggles{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#334155}
+.layer-toggles{margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9}
+.legend-item,.toggle-row{display:flex;align-items:center;gap:8px;cursor:pointer}
+.dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.line{width:14px;height:3px;flex-shrink:0}
+.map-section{flex:1;display:flex;flex-direction:column;padding:14px 20px;overflow:hidden}
+.viewer-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.viewer-title{font-size:18px;font-weight:800;color:#0f172a;margin:0}
+.action-chip{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.map-frame{flex:1;width:100%;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;position:relative}
+#map{width:100%;height:100%}
+.ol-control>*{background:#fff!important;color:#0f172a!important;border-radius:6px!important}
+@media(max-width:850px){.workspace{flex-direction:column;overflow-y:auto;height:auto}.sidebar{width:100%}.map-frame{height:480px}}
+</style>
+</head>
+<body>
+<header class="navbar">
+    <div class="brand-wrap">
+        <div class="logo-group">
+            <img src="itera.png" alt="ITERA"><img src="ftik.png" alt="FTIK"><img src="gtt.png" alt="GT"><img src="ppm.png" alt="LPPM"><img src="bpn.png" alt="BPN">
+        </div>
+        <div class="nav-brand">
+            <h1>Peta Bidang Tanah Dusun Karang Tani</h1>
+            <p>Kerja Praktik Teknik Geomatika ITERA | Kantor Pertanahan Kabupaten Lampung Selatan</p>
+        </div>
+    </div>
+    <nav class="nav-menu">
+        <a href="index.html" class="nav-btn">Dashboard</a>
+        <a href="peta.html" class="nav-btn active">Peta</a>
+    </nav>
+</header>
+
+<div class="workspace">
+    <aside class="sidebar">
+        <div><div class="tag">PETA INTERAKTIF</div><h2 class="sidebar-title">Kontrol Data</h2></div>
+        <div class="panel-box">
+            <h3>Ringkasan tampilan</h3>
+            <div class="mini-stats">
+                <div class="mini-stat"><span>Bidang Tanah</span><strong>50 Persil</strong></div>
+                <div class="mini-stat"><span>Lokasi</span><strong>Karang Tani</strong></div>
             </div>
-            <nav class="nav-menu">
-                <a href="index.html" class="nav-btn">Dashboard</a>
-                <a href="peta.html" class="nav-btn active">Peta</a>
-            </nav>
-        </header>
+        </div>
+        <div class="panel-box">
+            <h3>Visualisasi</h3>
+            <label style="font-size:12px;color:#64748b">Tampilkan bidang berdasarkan</label>
+            <select id="mode-vis" class="layer-select">
+                <option value="tipe_hak" selected>Klasifikasi Tipe Hak</option>
+                <option value="luas">Klasifikasi Luas Bidang</option>
+                <option value="nib">Nomor Identifikasi Bidang (NIB)</option>
+            </select>
+            <div id="legend-box" class="legend-list">
+                <div class="legend-item"><span class="dot" style="background:#16a34a"></span> Bidang Tanah (Tipe Hak)</div>
+                <div class="legend-item"><span class="line" style="background:#f59e0b"></span> Batas Administratif Dusun</div>
+                <div class="legend-item"><span class="line" style="background:#ef4444"></span> Jaringan Jalan</div>
+            </div>
+            <div class="layer-toggles">
+                <label class="toggle-row"><input type="checkbox" id="chk-dusun" checked> Tampilkan Batas Dusun</label>
+                <label class="toggle-row"><input type="checkbox" id="chk-jalan" checked> Tampilkan Jaringan Jalan</label>
+            </div>
+        </div>
+    </aside>
 
-        <div class="workspace">
-            <aside class="sidebar">
-                <div>
-                    <div class="sidebar-tag">PETA INTERAKTIF</div>
-                    <h2 class="sidebar-title">Kontrol Data</h2>
-                </div>
+    <section class="map-section">
+        <div class="viewer-header">
+            <div><div class="tag">SPATIAL VIEWER</div><h2 class="viewer-title" id="v-title">Peta Bidang Tanah — Klasifikasi Tipe Hak</h2></div>
+            <button class="action-chip" id="btn-fs">&#x26F6; Fullscreen</button>
+        </div>
+        <div class="map-frame" id="map-frame">
+            <div id="map"><div id="popup" class="ol-popup"><a href="#" id="popup-closer" class="ol-popup-closer"></a><div id="popup-content"></div></div></div>
+        </div>
+    </section>
+</div>
 
-                <div class="panel-box">
-                    <h3>Ringkasan tampilan</h3>
-                    <div class="mini-stats">
-                        <div class="mini-stat-item">
-                            <span>Bidang Tanah</span>
-                            <strong>50 Persil</strong>
-                        </div>
-                        <div class="mini-stat-item">
-                            <span>Lokasi</span>
-                            <strong>Dusun Karang Tani</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="panel-box">
+<script src="resources/qgis2web_expressions.js"></script><script src="./resources/functions.js"></script><script src="./resources/ol.js"></script><script src="./resources/ol-layerswitcher.js"></script><script src="resources/photon-geocoder-autocomplete.min.js"></script><script src="resources/olms.js"></script>
+<script src="layers/Jalan_2.js"></script><script src="layers/BG_3.js"></script><script src="layers/BidangTanahLuas_4.js"></script><script src="layers/BidangTanahNIB_5.js"></script><script src="layers/BidangTanahTipeHak_6.js"></script><script src="layers/BatasDusun_7.js"></script>
+<script src="styles/Jalan_2_style.js"></script><script src="styles/BG_3_style.js"></script><script src="styles/BidangTanahLuas_4_style.js"></script><script src="styles/BidangTanahNIB_5_style.js"></script><script src="styles/BidangTanahTipeHak_6_style.js"></script><script src="styles/BatasDusun_7_style.js"></script>
+<script src="./layers/layers.js"></script><script src="./resources/Autolinker.min.js"></script><script src="./resources/qgis2web.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+    function setMode(m){
+        var h=document.getElementById("v-title"),l=document.getElementById("legend-box");
+        if(typeof lyr_BidangTanahTipeHak_6!=="undefined")lyr_BidangTanahTipeHak_6.setVisible(m==="tipe_hak");
+        if(typeof lyr_BidangTanahLuas_4!=="undefined")lyr_BidangTanahLuas_4.setVisible(m==="luas");
+        if(typeof lyr_BidangTanahNIB_5!=="undefined")lyr_BidangTanahNIB_5.setVisible(m==="nib");
+        var warna=m==="tipe_hak"?"#16a34a":(m==="luas"?"#0284c7":"#7c3aed");
+        var label=m==="tipe_hak"?"Klasifikasi Tipe Hak":(m==="luas"?"Klasifikasi Luas":"Nomor Identifikasi Bidang (NIB)");
+        h.textContent="Peta Bidang Tanah — "+label;
+        l.innerHTML='<div class="legend-item"><span class="dot" style="background:'+warna+'"></span> Bidang Tanah ('+label+')</div><div class="legend-item"><span class="line" style="background:#f59e0b"></span> Batas Administratif Dusun</div><div class="legend-item"><span class="line" style="background:#ef4444"></span> Jaringan Jalan</div>';
+    }
+    setMode("tipe_hak");
+    document.getElementById("mode-vis").addEventListener("change",function(e){setMode(e.target.value)});
+    document.getElementById("chk-dusun").addEventListener("change",function(e){if(typeof lyr_BatasDusun_7!=="undefined")lyr_BatasDusun_7.setVisible(e.target.checked)});
+    document.getElementById("chk-jalan").addEventListener("change",function(e){if(typeof lyr_Jalan_2!=="undefined")lyr_Jalan_2.setVisible(e.target.checked)});
+    document.getElementById("btn-fs").addEventListener("click",function(){var el=document.getElementById("map-frame");if(!document.fullscreenElement)el.requestFullscreen().catch(function(){});else document.exitFullscreen()});
+});
+</script>
+</body>
+</html>
