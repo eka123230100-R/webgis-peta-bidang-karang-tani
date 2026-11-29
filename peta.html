@@ -37,13 +37,30 @@ html,body{background:#f8fafc;width:100%;height:100%;padding:0;margin:0;display:f
 .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
 .line{width:14px;height:3px;flex-shrink:0}
 .map-section{flex:1;display:flex;flex-direction:column;padding:14px 20px;overflow:hidden}
-.viewer-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.viewer-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px;gap:10px}
 .viewer-title{font-size:18px;font-weight:800;color:#0f172a;margin:0}
-.action-chip{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.action-chip{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .map-frame{flex:1;width:100%;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;position:relative}
 #map{width:100%;height:100%}
 .ol-control>*{background:#fff!important;color:#0f172a!important;border-radius:6px!important}
-@media(max-width:850px){.workspace{flex-direction:column;overflow-y:auto;height:auto}.sidebar{width:100%}.map-frame{height:480px}}
+
+/* PERBAIKAN RESPONSIF HP & TABLET */
+@media(max-width:850px){
+  html,body{height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden}
+  .navbar{flex-direction:column;align-items:flex-start;padding:12px 16px;gap:10px}
+  .brand-wrap{flex-direction:column;align-items:flex-start;gap:8px}
+  .logo-group{flex-wrap:wrap;gap:6px}
+  .logo-group img{height:28px}
+  .nav-brand h1{font-size:14px}
+  .nav-brand p{font-size:11px}
+  .nav-menu{width:100%}
+  .nav-btn{flex:1;text-align:center;padding:6px 12px;font-size:13px}
+  .workspace{flex-direction:column;height:auto;overflow:visible}
+  .sidebar{width:100%;border-right:none;border-bottom:1px solid #e2e8f0;padding:16px}
+  .map-section{padding:16px;flex:none;width:100%}
+  .viewer-title{font-size:15px}
+  .map-frame{flex:none;height:70vh;min-height:420px;width:100%}
+}
 </style>
 </head>
 <body>
@@ -118,15 +135,25 @@ document.addEventListener("DOMContentLoaded",function(){
         var warna=m==="tipe_hak"?"#16a34a":(m==="luas"?"#0284c7":"#7c3aed");
         var label=m==="tipe_hak"?"Klasifikasi Tipe Hak":(m==="luas"?"Klasifikasi Luas":"Nomor Identifikasi Bidang (NIB)");
         h.textContent="Peta Bidang Tanah — "+label;
-        l.innerHTML='<div class="legend-item"><span class="dot" style="background:'+warna+'"></span> Bidang Tanah ('+label+')</div><div class="legend-item"><span style="width:14px;height:14px;background:transparent;border:2px solid #eab308;display:inline-block;flex-shrink:0"></span> Bidang Tanah</div><div class="legend-item"><span class="line" style="background:#ffffff;border:1px solid #94a3b8;height:5px"></span> Jaringan Jalan</div>';
+        l.innerHTML=
+            '<div class="legend-item"><span class="dot" style="background:'+warna+'"></span> Bidang Tanah ('+label+')</div>'+
+            '<div class="legend-item"><span class="line" style="background:#f59e0b"></span> Batas Administratif Dusun</div>'+
+            '<div class="legend-item"><span class="line" style="background:#ef4444"></span> Jaringan Jalan</div>';
     }
 
-    setMode("tipe_hak");
-    document.getElementById("mode-vis").addEventListener("change",function(e){setMode(e.target.value)});
-    document.getElementById("chk-dusun").addEventListener("change",function(e){if(typeof lyr_BatasDusun_7!=="undefined")lyr_BatasDusun_7.setVisible(e.target.checked)});
-    document.getElementById("chk-jalan").addEventListener("change",function(e){if(typeof lyr_Jalan_2!=="undefined")lyr_Jalan_2.setVisible(e.target.checked)});
-    document.getElementById("btn-fs").addEventListener("click",function(){var el=document.getElementById("map-frame");if(!document.fullscreenElement)el.requestFullscreen().catch(function(){});else document.exitFullscreen()});
-});
-</script>
-</body>
-</html>
+    var modeSelect=document.getElementById("mode-vis");
+    if(modeSelect){
+        setMode(modeSelect.value);
+        modeSelect.addEventListener("change",function(){setMode(this.value);});
+    }
+
+    var chkDusun=document.getElementById("chk-dusun");
+    if(chkDusun){
+        chkDusun.addEventListener("change",function(){
+            if(typeof lyr_BatasDusun_7!=="undefined")lyr_BatasDusun_7.setVisible(this.checked);
+        });
+    }
+
+    var chkJalan=document.getElementById("chk-jalan");
+    if(chkJalan){
+        chkJalan.addEventListener("change",function(){
